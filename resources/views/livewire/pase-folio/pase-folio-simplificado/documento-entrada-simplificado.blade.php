@@ -253,7 +253,7 @@
 
 <div class="space-y-2 lg:space-y-0 lg:flex gap-3 flex-grow justify-center lg:justify-end items-center bg-white rounded-lg p-2 shadow-lg">
 
-    @if(!$movimientoRegistral->documentoEntrada())
+    @if(!$movimientoRegistral->documentoEntrada)
 
         <x-button-blue
             class="w-full lg:w-fit"
@@ -271,7 +271,7 @@
 
         <div class="inline-block w-full lg:w-fit">
 
-            <x-link-blue target="_blank" href="{{ $movimientoRegistral->documentoEntrada() }}">Documento de entrada</x-link-blue>
+            <x-link-blue target="_blank" href="{{ $movimientoRegistral->documentoEntradaUrl() }}">Documento de entrada</x-link-blue>
 
         </div>
 
