@@ -137,21 +137,43 @@
 
                     </div>
 
-                    <div class="rounded-lg bg-gray-100 py-1 px-2">
+                    @if($gravamen->valor_gravamen)
 
-                        <strong>Valor del gravamen</strong>
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
 
-                        <p>${{ number_format($gravamen->valor_gravamen, 2) }} {{ $gravamen->divisa }}</p>
+                            <strong>Valor del gravamen</strong>
 
-                    </div>
+                            <p>${{ number_format($gravamen->valor_gravamen, 2) }} {{ $gravamen->divisa }}</p>
 
-                    <div class="rounded-lg bg-gray-100 py-1 px-2">
+                        </div>
 
-                        <strong>Valor del gravamen 2</strong>
+                    @endif
 
-                        <p>${{ number_format($gravamen->valor_gravamen_2, 2) }} {{ $gravamen->divisa_2 }}</p>
+                    @if($gravamen->valor_gravamen_2)
 
-                    </div>
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            <strong>Valor del gravamen 2</strong>
+
+                            <p>${{ number_format($gravamen->valor_gravamen_2, 2) }} {{ $gravamen->divisa_2 }}</p>
+
+                        </div>
+
+                    @endif
+
+                    @if($gravamen->montos)
+
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            @foreach ($gravamen->montos as $monto)
+
+                                <p><strong>Monto {{ $loop->iteration }}: </strong> ${{ number_format($monto->monto, 2) }}, <strong>Divisa: </strong> {{ $monto->divisa }}</p>
+
+                            @endforeach
+
+                        </div>
+
+                    @endif
 
                     <div class="rounded-lg bg-gray-100 py-1 px-2">
 
