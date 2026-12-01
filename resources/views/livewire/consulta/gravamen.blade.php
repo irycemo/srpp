@@ -165,7 +165,7 @@
 
                         <div class="rounded-lg bg-gray-100 py-1 px-2">
 
-                            @foreach ($gravamen->montos as $monto)
+                            @foreach (json_decode($gravamen->montos) as $monto)
 
                                 <p><strong>Monto {{ $loop->iteration }}: </strong> ${{ number_format($monto->monto, 2) }}, <strong>Divisa: </strong> {{ $monto->divisa }}</p>
 
