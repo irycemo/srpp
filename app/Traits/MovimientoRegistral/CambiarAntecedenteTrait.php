@@ -91,6 +91,14 @@ trait CambiarAntecedenteTrait{
                     'estado' => 'nuevo'
                 ]);
 
+                if($this->modelo_editar->cancelacion){
+
+                    $this->modelo_editar->cancelacion->update([
+                        'gravamen' => null
+                    ]);
+
+                }
+
                 $this->modal_cambiar_antecedente = false;
 
                 return;

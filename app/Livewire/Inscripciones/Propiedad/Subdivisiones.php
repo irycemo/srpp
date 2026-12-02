@@ -372,6 +372,8 @@ class Subdivisiones extends Component
                 $movimientoRegistral->folio_real = $folioReal->id;
                 $movimientoRegistral->servicio_nombre = 'Inscripción de gravámenes de bienes inmuebles';
                 $movimientoRegistral->movimiento_padre = null;
+                $movimientoRegistral->tomo_gravamen = $gravamen->movimientoRegistral->tomo_gravamen;
+                $movimientoRegistral->registro_gravamen = $gravamen->movimientoRegistral->registro_gravamen;
                 $movimientoRegistral->save();
 
                 $gravamenCopia = $gravamen->replicate();
