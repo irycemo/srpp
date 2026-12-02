@@ -160,6 +160,14 @@ trait CambiarAntecedenteTrait{
                 'estado' => 'nuevo'
             ]);
 
+            if($this->modelo_editar->cancelacion){
+
+                $this->modelo_editar->cancelacion->update([
+                    'gravamen' => null
+                ]);
+
+            }
+
             $this->dispatch('mostrarMensaje', ['success', "El movimiento se actualizó con éxito."]);
 
             $this->modal_cambiar_antecedente = false;

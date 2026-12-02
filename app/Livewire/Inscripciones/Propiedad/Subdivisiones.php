@@ -377,6 +377,7 @@ class Subdivisiones extends Component
                 $gravamenCopia = $gravamen->replicate();
                 $gravamenCopia->observaciones = $gravamen->observaciones . ' GRAVAMEN GENERADO POR ANTECEDENTE DEL FOLIO REAL: ' . $this->propiedad->movimientoRegistral->folioReal->folio . '-' . $gravamen->movimientoRegistral->folio;
                 $gravamenCopia->movimiento_registral_id = $movimientoRegistral->id;
+                $gravamenCopia->asociado_a = null;
                 $gravamenCopia->save();
 
                 foreach($gravamen->actores as $actor){
