@@ -677,13 +677,13 @@ class PaseFolioSimplificadoElaborar extends Component
 
     public function copiarDocumentoEntrada(){
 
-        if($this->movimientoRegistral->documentoEntrada() && ! $this->movimientoRegistral->folioReal->documentoEntrada()){
+        if($this->movimientoRegistral->documentoEntrada && ! $this->movimientoRegistral->folioReal->documentoEntrada()){
 
             File::create([
                 'fileable_id' => $this->movimientoRegistral->folio_real,
                 'fileable_type' => 'App\Models\FolioReal',
                 'descripcion' => 'documento_entrada',
-                'url' => $this->movimientoRegistral->archivos()->where('descripcion', 'documento_entrada')->first()->url
+                'url' => $this->movimientoRegistral->documentoEntrada->url
             ]);
 
         }

@@ -442,3 +442,62 @@ Artisan::command('csv', function(){
     $this->info($count);
 
 });
+
+Artisan::command('autorizados', function(){
+
+    $count = 0;
+
+    $audits = Audit::select('id', 'tags', 'auditable_id', 'created_at', 'user_id')
+                    ->with('user:id,name')
+                    ->whereIn('user_id', [226, 249])
+                    ->where('tags', 'Autorizó impresión anticipada')
+                    ->get();
+
+    $progressbar = $this->output->createProgressBar($audits->count());
+
+    $progressbar->start();
+
+    $handle = fopen(storage_path('app/public/autorizados.csv'), 'w');
+
+    fputcsv($handle,[
+        'Folio real',
+        'Movimiento Registral',
+        'Servicio',
+        'Año',
+        'Tramite',
+        'Usuario',
+        'Tag',
+        'Usuario',
+        'Registrado en'
+    ]);
+
+    foreach($audits as $audit){
+
+        $movimiento = MovimientoRegistral::with('folioReal:id,folio')->whereKey($audit->auditable_id)->first();
+
+        if(!$movimiento) continue;
+
+        fputcsv($handle,[
+            $movimiento->folioReal?->folio,
+            $movimiento->folio,
+            $movimiento->servicio_nombre,
+            $movimiento->año,
+            $movimiento->tramite,
+            $movimiento->usuario,
+            $audit->tags,
+            $audit->user->name,
+            $audit->created_at
+        ]);
+
+    }
+
+    rewind($handle);
+
+    fclose($handle);
+
+    $progressbar->finish();
+
+    $this->info($count);
+
+});
+
