@@ -81,6 +81,8 @@ class FolioRealController extends Controller
                                                 ->where('tomo', $validated['tomo'])
                                                 ->where('registro', $validated['registro'])
                                                 ->where('noprop', $validated['numero_propiedad'])
+                                                ->whereNull('tomob')
+                                                ->whereNull('registrob')
                                                 ->whereIn('status', ['V', 'C'])
                                                 ->first();
 
