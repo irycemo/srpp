@@ -207,7 +207,7 @@ class CertificadoGravamenController extends Controller
             'sentencias' => $object->sentencias,
             'fideicomiso' => $object->fideicomiso,
             'datos_control' => $object->datos_control,
-            'firma_electronica' => false,
+            'firma_electronica' => base64_encode($firmaDirector),
             'qr'=> $qr
         ]);
 

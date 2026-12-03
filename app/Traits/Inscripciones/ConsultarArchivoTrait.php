@@ -13,7 +13,7 @@ trait ConsultarArchivoTrait{
 
     public function consultarArchivo(MovimientoRegistral $movimientoRegistral){
 
-        if(!$movimientoRegistral->documentoEntrada()){
+        if(! $movimientoRegistral->documentoEntrada){
 
             try {
 

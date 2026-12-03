@@ -106,14 +106,6 @@ class VariosController extends Controller
 
         $canvas->page_text(35, 745, 'I-' . $vario->movimientoRegistral->folioReal->folio  .'-' . $vario->movimientoRegistral->folio, $dom_pdf->getFontMetrics()->getFont('helvetica'), 9, array(1, 1, 1));
 
-        $canvas->page_script(function ($pageNumber, $pageCount, $canvas, $fontMetrics) {
-            $w = $canvas->get_width();
-            $h = $canvas->get_height();
-
-            $canvas->image(public_path('storage/img/watermark.png'), 0, 0, $w, $h, $resolution = "normal");
-
-        });
-
         $nombre = Str::random(40);
 
         $nombreFinal = $nombre . '.pdf';
@@ -136,6 +128,14 @@ class VariosController extends Controller
             'descripcion' => 'pdf',
             'url' => $nombreFinal
         ]);
+
+        $canvas->page_script(function ($pageNumber, $pageCount, $canvas, $fontMetrics) {
+            $w = $canvas->get_width();
+            $h = $canvas->get_height();
+
+            $canvas->image(public_path('storage/img/watermark.png'), 0, 0, $w, $h, $resolution = "normal");
+
+        });
 
         $pdfImagen = new \Spatie\PdfToImage\Pdf('caratulas/' . $nombre . '.pdf');
 
