@@ -247,16 +247,24 @@
                             {{ $deudor->tipo_deudor }}: {{ $deudor->nombre }} {{ $deudor->ap_paterno }} {{ $deudor->ap_materno }}{{ $deudor->razon_social }}@if(!$loop->last), @else; @endif
 
                         @endforeach
-                        <strong>POR LA CANTIDAD DE: </strong> ${{ number_format($gravamen->valor_gravamen, 2) }} {{ $gravamen->valor_gravamen_letras }} {{ $gravamen->divisa }}.
+
+                        @if(isset($gravamen->valor_gravamen))
+                            <strong>Valor del gravamen:</strong> ${{ number_format($gravamen->valor_gravamen, 2) }} {{ $gravamen->divisa }}.
+                        @endif
                         @if(isset($gravamen->valor_gravamen_2))
-
-                            <strong>POR LA CANTIDAD DE: </strong> ${{ number_format($gravamen->valor_gravamen_2, 2) }} {{ $gravamen->valor_gravamen_letras_2 }} {{ $gravamen->divisa_2 }}.
-
+                            <strong>Valor del gravamen 2:</strong> ${{ number_format($gravamen->valor_gravamen_2, 2) }} {{ $gravamen->divisa_2 }}.
+                        @endif
+                        @if(isset($gravamen->valor_gravamen_3))
+                            <strong>Valor del gravamen 3:</strong> ${{ number_format($gravamen->valor_gravamen_3, 2) }} {{ $gravamen->divisa_3 }}.
                         @endif
 
-                        @if(isset($gravamen->valor_gravamen_3))
+                        @if(isset($gravamen->montos))
 
-                            <strong>POR LA CANTIDAD DE: </strong> ${{ number_format($gravamen->valor_gravamen_3, 2) }} {{ $gravamen->valor_gravamen_letras_3 }} {{ $gravamen->divisa_3 }}.
+                            @foreach ($gravamen->montos as $monto)
+
+                                <p><strong>Monto {{ $loop->iteration }}: </strong> ${{ number_format($monto->monto, 2) }}, <strong>Divisa: </strong> {{ $monto->divisa }}</p>
+
+                            @endforeach
 
                         @endif
                     </p>
