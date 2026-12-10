@@ -19,11 +19,11 @@ class VerificacionController extends Controller
 
         if($firma_electronica->movimientoRegistral){
 
-            return redirect($firma_electronica->movimientoRegistral->caratula());
+            return redirect($firma_electronica->movimientoRegistral->caratulaUrl());
 
         }elseif($firma_electronica->folioReal){
 
-            return redirect($firma_electronica->folioReal->caratula());
+            return redirect($firma_electronica->folioReal->caratulaUrl());
 
         }
 
