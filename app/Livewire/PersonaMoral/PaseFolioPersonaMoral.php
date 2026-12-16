@@ -158,7 +158,6 @@ class PaseFolioPersonaMoral extends Component
                                                     ->with('actualizadoPor:id,name', 'folioRealPersona:id,folio,estado', 'asignadoA:id,name')
                                                     ->has('reformaMoral')
                                                     ->where('folio', 1)
-                                                    ->where('usuario_supervisor', auth()->user()->id)
                                                     ->when($this->filters['año'] && $this->filters['año'] != '', fn($q) => $q->where('año', $this->filters['año']))
                                                     ->when($this->filters['tramite'] && $this->filters['tramite'] != '', fn($q) => $q->where('tramite', $this->filters['tramite']))
                                                     ->when($this->filters['usuario'] && $this->filters['usuario'] != '', fn($q) => $q->where('usuario', $this->filters['usuario']))
