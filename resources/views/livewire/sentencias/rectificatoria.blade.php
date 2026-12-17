@@ -426,7 +426,7 @@
 
             <x-input-group for="sentenciaPredio.municipio" label="Municipio" :error="$errors->first('sentenciaPredio.municipio')" class="w-full">
 
-                <x-input-text id="sentenciaPredio.municipio" wire:model="sentenciaPredio.municipio" readonly/>
+                <x-input-text id="sentenciaPredio.municipio" wire:model="sentenciaPredio.municipio" />
 
             </x-input-group>
 
