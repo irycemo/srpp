@@ -213,6 +213,7 @@
                     <x-table.heading >Folio</x-table.heading>
                     <x-table.heading >Estado</x-table.heading>
                     <x-table.heading >Ubicación</x-table.heading>
+                    <x-table.heading >SUperficie</x-table.heading>
                     <x-table.heading >Propietario</x-table.heading>
                     <x-table.heading >Acciones</x-table.heading>
 
@@ -245,6 +246,14 @@
                                     $folio->predio?->nombre_asentamiento . ', ' .
                                     $folio->predio?->nombre_vialidad . ', # ' .
                                     $folio->predio?->numero_exterior
+                                }}
+
+                            </x-table.cell>
+
+                            <x-table.cell title="Superficie">
+
+                                {{
+                                    $folio->predio?->superficie_terreno_formateada
                                 }}
 
                             </x-table.cell>
