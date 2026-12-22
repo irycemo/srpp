@@ -350,6 +350,14 @@
 
                                         @endif
 
+                                        <button
+                                            wire:click="abrirModalVer({{ $movimiento->id }}, 0)"
+                                            wire:loading.attr="disabled"
+                                            class="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100"
+                                            role="menuitem">
+                                            Ver trámite
+                                        </button>
+
                                     </div>
 
                                 </div>
@@ -545,5 +553,267 @@
     @include('livewire.comun.inscripciones.modal-rechazos')
 
     @include('livewire.comun.inscripciones.modal-cambiar-antecedente')
+
+    <x-dialog-modal wire:model="modal_ver_tramite">
+
+        <x-slot name="title">
+
+            <h1 class="text-lg tracking-widest rounded-xl border-gray-500 text-center mb-5">Trámite</h1>
+
+        </x-slot>
+
+        <x-slot name="content">
+
+            <div>
+
+                @if ($modelo_editar->id)
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            <p><strong>Número de control:</strong> {{ $modelo_editar->año }}-{{ $modelo_editar->tramite }}-{{ $modelo_editar->usuario }}</p>
+
+                        </div>
+
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            <p><strong>Estado:</strong> {{ Str::ucfirst($modelo_editar->estado) }}</p>
+
+                        </div>
+
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            <p><strong>Servicio:</strong> {{ $modelo_editar->servicio_nombre }}</p>
+
+                        </div>
+
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            <p><strong>Tipo de servicio:</strong> {{ Str::ucfirst($modelo_editar->tipo_servicio) }}</p>
+
+                        </div>
+
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            <p><strong>Solicitante:</strong>{{ $modelo_editar->solicitante }}</p>
+
+                        </div>
+
+                        @if ($modelo_editar->tomo_gravamen)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Tomo gravamen:</strong> {{ $modelo_editar->tomo_gravamen }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->registro_gravamen)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Registro gravamen:</strong> {{ $modelo_editar->registro_gravamen }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->numero_oficio)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Número de oficio:</strong> {{ $modelo_editar->numero_oficio }}</p>
+
+                            </div>
+
+                        @endif
+
+                        <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                            <p><strong>Monto:</strong> ${{ number_format($modelo_editar->monto, 2) }}</p>
+
+                        </div>
+
+                        @if ($modelo_editar->fecha_entrega)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Fecha de entrega:</strong> {{ $modelo_editar->fecha_entrega->format('d-m-Y') }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->fecha_pago)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Fecha de pago:</strong> {{ $modelo_editar->fecha_pago }}</p>
+
+                            </div>
+
+                        @endif
+
+                        <span class="lg:col-span-2 text-center ">Antecedente</span>
+
+                        @if ($modelo_editar->folio_real)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Folio real:</strong> {{ $modelo_editar->folio_real }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->tomo)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Tomo:</strong> {{ $modelo_editar->tomo }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->registro)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Registro:</strong> {{ $modelo_editar->registro }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->numero_propiedad)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Número de propiedad:</strong> {{ $modelo_editar->numero_propiedad }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->distrito)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Distrito:</strong> {{ $modelo_editar->distrito }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->seccion)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Sección:</strong> {{ $modelo_editar->seccion }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->tipo_documento)
+
+                            <span class="lg:col-span-2 text-center ">Documento de entrada</span>
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Tipo de documento:</strong> {{ $modelo_editar->tipo_documento }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->autoridad_cargo)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Autoridad cargo:</strong> {{ $modelo_editar->autoridad_cargo }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->autoridad_nombre)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Nombre autoridad:</strong> {{ $modelo_editar->autoridad_nombre }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->autoridad_numero)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Número autoridad:</strong> {{ $modelo_editar->autoridad_numero }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->numero_documento)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Número de documento:</strong> {{ $modelo_editar->numero_documento }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->fecha_emision)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Fecha de emisión:</strong> {{ $modelo_editar->fecha_emision }}</p>
+
+                            </div>
+
+                        @endif
+
+                        @if ($modelo_editar->procedencia)
+
+                            <div class="rounded-lg bg-gray-100 py-1 px-2">
+
+                                <p><strong>Procedencia:</strong> {{ $modelo_editar->procedencia }}</p>
+
+                            </div>
+
+                        @endif
+
+                    </div>
+
+                @endif
+
+            </div>
+
+        </x-slot>
+
+        <x-slot name="footer">
+
+            <div class="flex gap-3">
+
+                <x-button-red
+                    wire:click="$toggle('modal_ver_tramite')"
+                    wire:loading.attr="disabled"
+                    wire:target="$toggle('modal_ver_tramite')"
+                    type="button">
+                    Cerrar
+                </x-button-red>
+
+            </div>
+
+        </x-slot>
+
+    </x-dialog-modal>
 
 </div>

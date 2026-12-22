@@ -44,6 +44,7 @@ class MovimientosRegistrales extends Component
 
     public $modalReasignarUsuario = false;
     public $modalReasignarSupervisor = false;
+    public $modal_ver_tramite = false;
 
     public $mensaje;
 
@@ -169,6 +170,15 @@ class MovimientosRegistrales extends Component
             $this->modalReasignarUsuario = true;
 
         }
+
+    }
+
+    public function abrirModalVer(MovimientoRegistral $modelo){
+
+        if($this->modelo_editar->isNot($modelo))
+            $this->modelo_editar = $modelo;
+
+        $this->modal_ver_tramite = true;
 
     }
 
