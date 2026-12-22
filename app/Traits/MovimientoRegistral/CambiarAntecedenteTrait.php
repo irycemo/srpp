@@ -34,6 +34,14 @@ trait CambiarAntecedenteTrait{
 
     public function abrirModalCambiarAntecedente(MovimientoRegistral $modelo){
 
+        if(in_array($modelo->servicio_nombre, ['Fusión'])){
+
+            $this->dispatch('mostrarMensaje', ['warning', "No es posible cambiar antecedente."]);
+
+            return;
+
+        }
+
         if($this->modelo_editar->isNot($modelo))
             $this->modelo_editar = $modelo;
 

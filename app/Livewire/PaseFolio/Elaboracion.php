@@ -1311,6 +1311,18 @@ class Elaboracion extends Component
 
         }else{
 
+            $this->tipo_documento = $this->movimientoRegistral->tipo_documento;
+
+            if(in_array($this->movimientoRegistral->tipo_documento, ['ESCRITURA PÚBLICA', 'ESCRITURA PRIVADA', 'OFICIO'])){
+
+                $this->escritura_numero = $this->movimientoRegistral->numero_documento;
+                $this->escritura_nombre_notario = $this->movimientoRegistral->autoridad_nombre;
+                $this->escritura_notaria = $this->movimientoRegistral->autoridad_numero;
+                $this->escritura_fecha_inscripcion = $this->movimientoRegistral->fecha_emision;
+                $this->escritura_numero = $this->movimientoRegistral->numero_documento;
+
+            }
+
             $this->propiedad = Predio::make();
 
         }
