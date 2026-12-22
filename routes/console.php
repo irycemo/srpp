@@ -506,7 +506,7 @@ Artisan::command('fideicomiso', function(){
 
     $count = 0;
 
-    $movimientos_registrales = MovimientoRegistral::where('año', 2026)
+    $movimientos_registrales = MovimientoRegistral::with('fideicomiso')->where('año', 2026)
                                                     ->where('usuario', 8)
                                                     ->whereIn('tramite', [
                                                         2696,
