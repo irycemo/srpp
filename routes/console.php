@@ -689,6 +689,8 @@ Artisan::command('fideicomiso', function(){
 
     $progressbar = $this->output->createProgressBar($movimientos_registrales->count());
 
+    $progressbar->start();
+
     foreach($movimientos_registrales as $movimiento){
 
         $movimiento->fideicomiso->delete();
@@ -703,6 +705,8 @@ Artisan::command('fideicomiso', function(){
             'movimiento_registral_id' => $movimiento->id,
 
         ]);
+
+        $progressbar->advance();
 
     }
 
