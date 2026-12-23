@@ -17,7 +17,7 @@
                 <option value="rechazado">Rechazado</option>
                 <option value="bloqueado">Bloqueado</option>
                 <option value="pendiente">Pendiente</option>
-                <option value="intactivo">Inactivo</option>
+                <option value="inactivo">Inactivo</option>
 
             </select>
 
