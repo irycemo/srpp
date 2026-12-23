@@ -226,7 +226,7 @@ class ConsultaFRI extends Component
     public function foliosReales(){
 
         return FolioReal::whereKey($this->folios_reales)
-                            ->with('predio:id,folio_real,municipio,ciudad,codigo_postal,nombre_asentamiento,nombre_vialidad,numero_exterior,superficie_terreno')
+                            ->with('predio:id,folio_real,municipio,ciudad,codigo_postal,nombre_asentamiento,nombre_vialidad,numero_exterior,superficie_terreno','unidad_area')
                             ->paginate(50);
 
     }

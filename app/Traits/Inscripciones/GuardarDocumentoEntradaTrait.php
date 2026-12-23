@@ -53,6 +53,10 @@ trait GuardarDocumentoEntradaTrait{
 
             });
 
+            $this->movimientoRegistral->refresh();
+
+            $this->js('window.open(\' '. $this->movimientoRegistral->documentoEntradaUrl() . '\', \'_blank\');');
+
         } catch (\Throwable $th) {
 
             Log::error("Error al guardar documento de entrada por el usuario: (id: " . auth()->user()->id . ") " . auth()->user()->name . ". " . $th);

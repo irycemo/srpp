@@ -149,7 +149,7 @@ class InscripcionGeneral extends Component
 
     public function validaciones(){
 
-        if(!$this->inscripcion->movimientoRegistral->documentoEntrada()){
+        if(!$this->inscripcion->movimientoRegistral->documentoEntrada){
 
             $this->dispatch('mostrarMensaje', ['error', "Debe subir el documento de entrada."]);
 
